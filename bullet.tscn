@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c2a8vsdg3ldn"]
+
+[ext_resource type="Texture2D" uid="uid://b1gklpqdivse4" path="res://assets/bullet.svg" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://bcglbcatu0qmc" path="res://bullet.gd" id="1_v8qja"]
+[ext_resource type="AudioStream" uid="uid://qvp42ieoqk5n" path="res://assets/bullet.wav" id="3_t4vbm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1qqp5"]
+radius = 7.615773
+
+[node name="Bullet" type="Area2D" unique_id=767885412]
+collision_layer = 2
+script = ExtResource("1_v8qja")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1203654627]
+position = Vector2(-16, 3)
+texture = ExtResource("1_v7oki")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=366972492]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_1qqp5")
+
+[node name="Timer" type="Timer" parent="." unique_id=1404400473]
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=743441149]
+unique_name_in_owner = true
+stream = ExtResource("3_t4vbm")
+volume_db = -10.0

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dx5a7j33a03o2"]
+
+[ext_resource type="Script" uid="uid://qblgi7e7qoi8" path="res://ship_placer.gd" id="1_ppwl8"]
+[ext_resource type="AudioStream" uid="uid://ba86g6gfmg8x5" path="res://assets/explosion.wav" id="2_qnr5l"]
+
+[node name="ShipPlacer" type="Node2D" unique_id=247468823]
+script = ExtResource("1_ppwl8")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1791183922]
+stream = ExtResource("2_qnr5l")
+
+[node name="Lifes" type="HBoxContainer" parent="." unique_id=1977868000]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 10

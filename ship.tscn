@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bx73yls67gd5o"]
+
+[ext_resource type="Texture2D" uid="uid://c3was2i6ylibo" path="res://assets/ship.svg" id="1_4cq66"]
+[ext_resource type="Script" uid="uid://bqcbvc0cbh6mh" path="res://ship.gd" id="1_v4325"]
+[ext_resource type="Texture2D" uid="uid://dd1v8gh21gej7" path="res://assets/thruster.svg" id="2_v4325"]
+[ext_resource type="AudioStream" uid="uid://ccs8vetl8exbb" path="res://assets/idle.wav" id="5_xpsff"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c3vuw"]
+radius = 6.0
+height = 34.0
+
+[node name="Ship" type="Area2D" unique_id=821293812 groups=["Ship"]]
+collision_layer = 4
+script = ExtResource("1_v4325")
+
+[node name="body" type="Sprite2D" parent="." unique_id=581018648]
+texture = ExtResource("1_4cq66")
+
+[node name="thrust" type="Sprite2D" parent="body" unique_id=1591283551]
+unique_name_in_owner = true
+position = Vector2(-50, -6)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_v4325")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=539784357 groups=["Ship"]]
+position = Vector2(2, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_c3vuw")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1118697100]
+unique_name_in_owner = true
+position = Vector2(24, 0)
+
+[node name="next_shot_timer" type="Timer" parent="." unique_id=683815854]
+unique_name_in_owner = true
+
+[node name="Engine" type="AudioStreamPlayer" parent="." unique_id=1521636829 groups=["Ship"]]
+unique_name_in_owner = true
+stream = ExtResource("5_xpsff")

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://crekl6ic6ix2o"]
+
+[ext_resource type="PackedScene" uid="uid://dx5a7j33a03o2" path="res://ship_placer.tscn" id="1_81phd"]
+[ext_resource type="Script" uid="uid://d2o56kql5fyvi" path="res://space.gd" id="1_rxlph"]
+[ext_resource type="PackedScene" uid="uid://ba0d2v36shghn" path="res://asteroid_placer.tscn" id="2_qtpbo"]
+[ext_resource type="AudioStream" uid="uid://bwq3fdmm5vsav" path="res://assets/background.wav" id="3_qtpbo"]
+
+[node name="Space" type="Node2D" unique_id=1795857477]
+script = ExtResource("1_rxlph")
+
+[node name="ShipPlacer" parent="." unique_id=247468823 instance=ExtResource("1_81phd")]
+
+[node name="AsteroidPlacer" parent="." unique_id=980619668 instance=ExtResource("2_qtpbo")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1390397338]
+unique_name_in_owner = true
+stream = ExtResource("3_qtpbo")
+volume_db = -13.0
+
+[node name="EndScreen" type="Control" parent="." unique_id=1818735314]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="EndScreen" unique_id=1869357391]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.27450982, 0.27450982, 0.27450982, 0.49803922)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EndScreen" unique_id=482644354]
+layout_mode = 0
+offset_left = 934.0
+offset_top = 499.5
+offset_right = 986.0
+offset_bottom = 580.5
+
+[node name="Button" type="Button" parent="EndScreen/VBoxContainer" unique_id=305059993]
+unique_name_in_owner = true
+layout_mode = 2
+text = "QUIT"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="EndScreen/VBoxContainer" unique_id=1042753631]
+layout_mode = 2
+text = "Score: "
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
